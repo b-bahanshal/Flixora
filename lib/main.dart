@@ -1,7 +1,7 @@
 import 'package:flixora/features/movies/presentation/screen/splash_screen.dart';
 import 'package:flutter/material.dart';
 
-void main() {
+void main() async {
   runApp(const Flixore());
 }
 

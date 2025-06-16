@@ -1,6 +1,8 @@
 import 'dart:ui';
+import 'package:flixora/app/route.dart';
 import 'package:flixora/core/theme/app_colors.dart';
 import 'package:flixora/core/widget/custom_button.dart';
+import 'package:flixora/core/widget/root_widget.dart';
 import 'package:flutter/material.dart';
 
 class SplashScreen extends StatelessWidget {
@@ -86,7 +88,7 @@ class SplashScreen extends StatelessWidget {
                             width: 300,
                             height: 55,
                             onTap: () {
-                              // NavigationHelper.push(context, HomeScreen());
+                              NavigationHelper.push(context, RootScreen());
 
                             },
                           ),
