@@ -1,12 +1,44 @@
 import 'package:flutter/material.dart';
-// import 'package:quraa_hadramout_user_v2/core/theme/app_colors.dart';
 
-class AppTextStyle {
-  const AppTextStyle._();
+class AppTextStyles {
+  static TextStyle headlineLarge(BuildContext context) {
+    return Theme.of(
+      context,
+    ).textTheme.headlineLarge!.copyWith(fontWeight: FontWeight.bold);
+  }
 
-  static const TextStyle title = TextStyle(
-    // color: AppColors.primaryColor,
-    // fontSize: 24,
-    // fontWeight: FontWeight.bold,
-  );
+  static TextStyle headlineMedium(BuildContext context) {
+    return Theme.of(
+      context,
+    ).textTheme.headlineMedium!.copyWith(fontWeight: FontWeight.bold);
+  }
+
+  static TextStyle headlineSmall(BuildContext context) {
+    return Theme.of(
+      context,
+    ).textTheme.headlineSmall!.copyWith(fontWeight: FontWeight.normal);
+  }
+
+  static TextStyle bodyLarge(
+    BuildContext context,
+    Color color,
+    FontWeight fontWeight,
+  ) {
+    return Theme.of(
+      context,
+    ).textTheme.bodyLarge!.copyWith(color: color, fontWeight: FontWeight.bold);
+  }
+
+  static TextStyle bodyMedium(BuildContext context, Color color) {
+    return Theme.of(context).textTheme.bodyMedium!.copyWith(color: color);
+  }
+
+  static TextStyle bodySmall(
+    BuildContext context,
+     Color color
+  ) {
+    return Theme.of(context).textTheme.bodySmall!.copyWith(
+      color: color
+    );
+  }
 }

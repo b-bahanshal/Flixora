@@ -1,5 +1,5 @@
 import 'package:flixora/core/theme/app_colors.dart';
-import 'package:flixora/features/movies/presentation/screen/home_screen.dart';
+import 'package:flixora/features/movies/presentation/home/screen/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:iconly/iconly.dart';
 
