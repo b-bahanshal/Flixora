@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flixora/core/theme/app_colors.dart';
 import 'package:flixora/features/movies/presentation/home/screen/home_screen.dart';
 import 'package:flutter/material.dart';
@@ -12,35 +14,60 @@ class RootScreen extends StatefulWidget {
 
 class _RootScreenState extends State<RootScreen> {
   int _currentIndex = 0;
-
-  // List of taps, defined here so we can access widget properties
   final List<Widget> taps = [const HomeScreen()];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBody: true, // مهم لجعل الشفافية تعمل بشكل صحيح
       backgroundColor: AppColors.formBackgroundColor,
       body: IndexedStack(index: _currentIndex, children: taps),
-      bottomNavigationBar: _buildNavigationBar(),
+      bottomNavigationBar: _buildTransparentNavBar(),
     );
   }
 
-  NavigationBar _buildNavigationBar() {
+  Widget _buildTransparentNavBar() {
+    return Container(
+      // margin: const EdgeInsets.all(16), // هامش حول الشريط
+      decoration: BoxDecoration(
+        // borderRadius: BorderRadius.circular(24), // زوايا مدورة
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 10,
+            spreadRadius: 2,
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        // borderRadius: BorderRadius.circular(24),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white.withOpacity(0.2), // شفافية بيضاء
+              border: Border.all(
+                color: Colors.white.withOpacity(0.2), // حد شفاف
+                width: 1,
+              ),
+            ),
+            child: _buildNavigationBarContent(),
+          ),
+        ),
+      ),
+    );
+  }
+
+  NavigationBar _buildNavigationBarContent() {
     return NavigationBar(
-      // shadowColor: AppColors.backgroundColorDark,
-      indicatorColor: AppColors.formBackgroundColor,
-      onDestinationSelected: (int index) {
-        setState(() {
-          _currentIndex = index;
-        });
-      },
-
+      height: 70, // ارتفاع الشريط
+      backgroundColor: Colors.transparent,
+      indicatorColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
       selectedIndex: _currentIndex,
-      elevation: 10,
-
-      labelBehavior:
-          NavigationDestinationLabelBehavior
-              .alwaysShow, // لإظهار التسميات دائمًا
+      onDestinationSelected: (index) => setState(() => _currentIndex = index),
+      labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       labelTextStyle: WidgetStateProperty.resolveWith<TextStyle>((states) {
         final isSelected = states.contains(WidgetState.selected);
         return TextStyle(
@@ -49,51 +76,31 @@ class _RootScreenState extends State<RootScreen> {
           color: isSelected ? AppColors.kPrimaryColor : AppColors.bodyTextColor,
         );
       }),
-
-      backgroundColor: AppColors.formBackgroundColor,
       destinations: [
-        NavigationDestination(
-          icon:
-              _currentIndex == 0
-                  ? Icon(IconlyBold.home, color: AppColors.kPrimaryColor)
-                  : const Icon(
-                    IconlyLight.home,
-                    color: AppColors.bodyTextColor,
-                  ),
-          label: "Home",
-        ),
-
-        NavigationDestination(
-          icon:
-              _currentIndex == 1
-                  ? Icon(IconlyBold.search, color: AppColors.kPrimaryColor)
-                  : const Icon(
-                    IconlyLight.search,
-                    color: AppColors.bodyTextColor,
-                  ),
-          label: "Search",
-        ),
-        NavigationDestination(
-          icon:
-              _currentIndex == 2
-                  ? Icon(IconlyBold.bookmark, color: AppColors.kPrimaryColor)
-                  : const Icon(
-                    IconlyLight.bookmark,
-                    color: AppColors.bodyTextColor,
-                  ),
-          label: "Wishlist",
-        ),
-        NavigationDestination(
-          icon:
-              _currentIndex == 3
-                  ? Icon(IconlyBold.profile, color: AppColors.kPrimaryColor)
-                  : const Icon(
-                    IconlyLight.profile,
-                    color: AppColors.bodyTextColor,
-                  ),
-          label: "profile",
-        ),
+        _buildNavItem(IconlyLight.home, IconlyBold.home, "Home", 0),
+        _buildNavItem(IconlyLight.search, IconlyBold.search, "Search", 1),
+        _buildNavItem(IconlyLight.bookmark, IconlyBold.bookmark, "Wishlist", 2),
+        _buildNavItem(IconlyLight.profile, IconlyBold.profile, "Profile", 3),
       ],
+    );
+  }
+
+  NavigationDestination _buildNavItem(
+    IconData icon,
+    IconData activeIcon,
+    String label,
+    int index,
+  ) {
+    return NavigationDestination(
+      icon: Icon(
+        _currentIndex == index ? activeIcon : icon,
+        color:
+            _currentIndex == index
+                ? AppColors.kPrimaryColor
+                : Colors.white.withOpacity(0.7),
+      ),
+      selectedIcon: Icon(activeIcon, color: AppColors.kPrimaryColor),
+      label: label,
     );
   }
 }
